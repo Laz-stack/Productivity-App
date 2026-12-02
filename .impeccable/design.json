@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T06:40:00Z",
+  "title": "Design System: Questbound",
+  "extensions": {
+    "colorMeta": {
+      "signal": { "role": "primary", "displayName": "Signal Orange", "canonical": "oklch(65.4% 0.234 33)", "tonalRamp": ["#2B0000", "#590000", "#8B0000", "#C10700", "#F33912", "#FF7658", "#FFA68A", "#FFCBB2"] },
+      "signal-ink": { "role": "primary", "displayName": "Signal Ink" },
+      "page": { "role": "neutral", "displayName": "Page Fog", "canonical": "oklch(91.9% 0.004 91)", "tonalRamp": ["#0C0B09", "#272624", "#464542", "#676663", "#8A8986", "#AFAEAB", "#D2D1CE", "#EFEEEB"] },
+      "ground": { "role": "neutral", "displayName": "Warm Ground", "canonical": "oklch(82.8% 0.008 81)", "tonalRamp": ["#0D0B08", "#282622", "#474540", "#686661", "#8B8984", "#B0ADA9", "#D3D0CB", "#F1EEE9"] },
+      "ground-hi": { "role": "neutral", "displayName": "Raised Ground" },
+      "dot": { "role": "neutral", "displayName": "Grid Dot" },
+      "rule": { "role": "neutral", "displayName": "Hairline" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "oklch(17.7% 0.002 107)", "tonalRamp": ["#0B0B0A", "#262625", "#454544", "#666665", "#898988", "#AEAEAC", "#D1D1CF", "#EEEEED"] },
+      "ink-hover": { "role": "neutral", "displayName": "Ink Hover" },
+      "on-ink": { "role": "neutral", "displayName": "Paper on Ink" },
+      "mid": { "role": "neutral", "displayName": "Mid Grey", "canonical": "oklch(43.6% 0.008 75)", "tonalRamp": ["#0D0B08", "#292622", "#474441", "#696561", "#8C8984", "#B1ADA9", "#D4D0CC", "#F1EEE9"] },
+      "faint": { "role": "neutral", "displayName": "Faint Grey (contrast defect: 1.7:1 on ground)", "canonical": "oklch(68.0% 0.009 85)", "tonalRamp": ["#0D0B07", "#292621", "#47453F", "#686660", "#8C8983", "#B1AEA7", "#D4D1CA", "#F1EEE8"] },
+      "pill": { "role": "neutral", "displayName": "Pill Black" },
+      "pill-tick": { "role": "neutral", "displayName": "Pill Tick" },
+      "pill-label": { "role": "neutral", "displayName": "Pill Label" }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline", "purpose": "Two-line screen and sheet titles: Ink name, Faint context." },
+      "numeral-display": { "displayName": "Numeral Display", "purpose": "HP and boss HP split numerals." },
+      "numeral-card": { "displayName": "Numeral Card", "purpose": "Numerals inside the signal card." },
+      "numeral-side": { "displayName": "Numeral Side", "purpose": "Right-hand Level readout." },
+      "title": { "displayName": "Title", "purpose": "List headers paired with right-aligned meta." },
+      "card-title": { "displayName": "Card Title", "purpose": "Card headings." },
+      "body": { "displayName": "Body", "purpose": "Base text." },
+      "row-title": { "displayName": "Row Title", "purpose": "Quest names." },
+      "meta": { "displayName": "Meta", "purpose": "Row metadata in Mid." },
+      "label": { "displayName": "Label", "purpose": "Chips, tags, text links." },
+      "tab-label": { "displayName": "Tab Label", "purpose": "Bottom tab labels." },
+      "code": { "displayName": "Dot Code", "purpose": "12-13px stat codes, rarity, LV label only." }
+    },
+    "shadows": [
+      { "name": "device-frame", "value": "0 24px 50px -20px #0005", "purpose": "Presentation phone frame only; never inside the app screen." }
+    ],
+    "motion": [
+      { "name": "dot-reveal", "value": "700-1100ms, random order, ease-out cubic 1-(1-p)^3", "purpose": "Dot art resolves on entry." },
+      { "name": "stat-tick", "value": "600ms, translateY(-4px) at 40%", "purpose": "A gained stat value nudges once." },
+      { "name": "toast-rise", "value": "1.9s, rise 8px and fade in by 12%, fade out after 82%", "purpose": "Reward toast in the pill capsule." },
+      { "name": "press", "value": "150ms transform, scale(.95)", "purpose": "Go button press." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce disables all animation and transition", "purpose": "Dot art draws at once." }
+    ],
+    "breakpoints": [
+      { "name": "stack", "value": "880px" },
+      { "name": "full-bleed-phone", "value": "440px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Go Button",
+      "kind": "button",
+      "refersTo": "button-go",
+      "description": "Ink capsule that completes a quest.",
+      "html": "<button class=\"ds-go\" type=\"button\">Go</button>",
+      "css": ".ds-go{min-width:56px;height:36px;border:0;border-radius:18px;background:#111110;color:#F2F0EC;font:600 13px Geist,'Helvetica Neue',Arial,sans-serif;cursor:pointer;transition:transform .15s}.ds-go:hover{background:#2B2A28}.ds-go:active{transform:scale(.95)}.ds-go:focus-visible{outline:2px solid #FF3D14;outline-offset:2px}"
+    },
+    {
+      "name": "Redo Button (missed)",
+      "kind": "button",
+      "refersTo": "button-go-missed",
+      "description": "Signal capsule on a missed quest row.",
+      "html": "<button class=\"ds-redo\" type=\"button\">Redo</button>",
+      "css": ".ds-redo{min-width:56px;height:36px;border:0;border-radius:18px;background:#FF3D14;color:#1A0600;font:600 13px Geist,'Helvetica Neue',Arial,sans-serif;cursor:pointer;transition:transform .15s}.ds-redo:active{transform:scale(.95)}.ds-redo:focus-visible{outline:2px solid #111110;outline-offset:2px}"
+    },
+    {
+      "name": "Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Flat status chips; warn variant for an active debuff.",
+      "html": "<div class=\"ds-chips\"><span class=\"ds-chip ds-chip-warn\">Fatigue −10% XP · clears in 2</span><span class=\"ds-chip\">Streak 4 days</span></div>",
+      "css": ".ds-chips{display:flex;gap:6px;flex-wrap:wrap;background:#C9C6C1;padding:12px}.ds-chip{font:600 12px Geist,'Helvetica Neue',Arial,sans-serif;border-radius:4px;padding:3px 8px;background:#D6D3CE;color:#111110}.ds-chip-warn{background:#FF3D14;color:#1A0600}"
+    },
+    {
+      "name": "Signal and Plain Card Pair",
+      "kind": "card",
+      "refersTo": "card-signal",
+      "description": "The one urgent object beside a quiet companion card.",
+      "html": "<div class=\"ds-duo\"><button class=\"ds-card ds-card-signal\" type=\"button\"><h3>Boss arrives<br>Saturday</h3><div><div class=\"ds-num\"><b>240</b><span>hp</span></div><div class=\"ds-sub\">Vorthrax, the Deadline Wyrm</div></div></button><div class=\"ds-card ds-card-plain\"><div><h3>Rin</h3><div class=\"ds-who\">Friend who pushes</div></div><p>Laundry since Monday? Two quests and Fatigue is gone.</p></div></div>",
+      "css": ".ds-duo{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#C9C6C1;padding:10px;font-family:Geist,'Helvetica Neue',Arial,sans-serif}.ds-card{border:0;border-radius:6px;padding:12px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;font:inherit}.ds-card h3{margin:0;font:700 15px/1.15 Geist,sans-serif;letter-spacing:-.01em}.ds-card-signal{background:#FF3D14;color:#1A0600;cursor:pointer}.ds-card-signal:focus-visible{outline:2px solid #111110;outline-offset:2px}.ds-card-plain{background:#D6D3CE;color:#111110}.ds-card-plain p{margin:0;font-size:13.5px;line-height:1.35}.ds-who{font-size:12px;color:#54514D;margin-top:2px}.ds-num{display:flex;align-items:baseline;gap:2px;font-weight:500;letter-spacing:-.04em;line-height:.9;font-variant-numeric:tabular-nums}.ds-num b{font-weight:500;font-size:42px}.ds-num span{font-size:42px;color:#5A1A08}.ds-sub{font-size:13px;font-weight:600}"
+    },
+    {
+      "name": "Quest Row",
+      "kind": "custom",
+      "description": "Hairline-ruled list row: dot-font code, title and meta, action capsule.",
+      "html": "<div class=\"ds-list\"><div class=\"ds-q\"><span class=\"ds-code\">INT</span><div><div class=\"ds-t\">Finish Bio research report</div><div class=\"ds-m\">School · due Fri · +120 XP · <b>hits boss</b></div></div><button class=\"ds-go\" type=\"button\">Go</button></div></div>",
+      "css": ".ds-list{border-top:1px solid #B5B2AC;background:#C9C6C1;padding:0 16px;font-family:Geist,'Helvetica Neue',Arial,sans-serif;color:#111110}.ds-q{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #B5B2AC}.ds-code{font:13px DotGothic16,Geist,monospace;color:#54514D}.ds-t{font-weight:600;font-size:14.5px;line-height:1.25}.ds-m{font-size:12.5px;color:#54514D}.ds-m b{color:#111110;font-weight:600}.ds-go{min-width:56px;height:36px;border:0;border-radius:18px;background:#111110;color:#F2F0EC;font:600 13px Geist,sans-serif;cursor:pointer}.ds-go:hover{background:#2B2A28}.ds-go:focus-visible{outline:2px solid #FF3D14;outline-offset:2px}"
+    },
+    {
+      "name": "XP Ruler Pill",
+      "kind": "custom",
+      "refersTo": "xp-pill",
+      "description": "Dark capsule above the tabs; tick bars fill with XP.",
+      "html": "<div class=\"ds-pill\"><span>LV07</span><div class=\"ds-ticks\"><i class=\"f l\"></i><i class=\"f\"></i><i class=\"f\"></i><i class=\"f\"></i><i class=\"f\"></i><i class=\"f\"></i><i class=\"f\"></i><i class=\"f\"></i><i class=\"f\"></i><i class=\"f\"></i><i class=\"f l\"></i><i class=\"f\"></i><i class=\"f\"></i><i class=\"f\"></i><i class=\"f\"></i><i class=\"f\"></i><i class=\"f\"></i><i class=\"f\"></i><i class=\"f\"></i><i class=\"f\"></i><i class=\"f l\"></i><i class=\"f\"></i><i class=\"f\"></i><i class=\"f\"></i><i class=\"f\"></i><i class=\"f\"></i><i class=\"f\"></i><i></i><i></i><i></i><i class=\"l\"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>340/500 XP</b></div>",
+      "css": ".ds-pill{height:40px;border-radius:20px;background:#151514;display:flex;align-items:center;gap:10px;padding:0 16px;color:#F2F0EC;font-family:Geist,'Helvetica Neue',Arial,sans-serif;max-width:360px}.ds-pill span{font:12px DotGothic16,Geist,monospace;color:#A8A6A1}.ds-pill b{font-size:13px;font-weight:600;white-space:nowrap}.ds-ticks{flex:1;height:18px;display:flex;gap:3px;align-items:flex-end}.ds-ticks i{flex:1;height:8px;background:#4A4946;border-radius:1px}.ds-ticks i.f{background:#F2F0EC}.ds-ticks i.l{height:16px}"
+    },
+    {
+      "name": "Bottom Tabs",
+      "kind": "nav",
+      "refersTo": "tab-bar",
+      "description": "Four standard tabs; active tab in Ink with a dot above; Signal badge count.",
+      "html": "<nav class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\" type=\"button\"><svg viewBox=\"0 0 24 24\"><path d=\"M6 5h12M6 12h12M6 19h8\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>Quests</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\" type=\"button\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 18h16M5 18l1-10 4 4 2-6 2 6 4-4 1 10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg>Boss<span class=\"ds-n\">4</span></button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\" type=\"button\"><svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"8\" width=\"16\" height=\"12\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M9 8V6a3 3 0 016 0v2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>Bag</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\" type=\"button\"><svg viewBox=\"0 0 24 24\"><circle cx=\"9\" cy=\"9\" r=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"17\" cy=\"10\" r=\"2.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M3 19c1-3 3.5-5 6-5s5 2 6 5M15 15c2.5 0 4.5 1.5 5.5 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>Party</button></nav>",
+      "css": ".ds-tabs{display:grid;grid-template-columns:repeat(4,1fr);background:#C9C6C1;padding:8px 14px;font-family:Geist,'Helvetica Neue',Arial,sans-serif}.ds-tab{display:grid;justify-items:center;gap:2px;min-height:46px;padding-top:4px;font-size:11.5px;font-weight:600;color:#54514D;position:relative;border:0;background:none;cursor:pointer}.ds-tab svg{width:22px;height:22px}.ds-tab:hover{color:#111110}.ds-tab:focus-visible{outline:2px solid #FF3D14;outline-offset:2px;border-radius:4px}.ds-tab[aria-selected=true]{color:#111110}.ds-tab[aria-selected=true]::after{content:'';position:absolute;top:0;width:5px;height:5px;border-radius:50%;background:#111110}.ds-n{position:absolute;top:2px;left:calc(50% + 8px);font-size:10px;background:#FF3D14;color:#1A0600;border-radius:8px;padding:0 5px}"
+    },
+    {
+      "name": "Stat Row",
+      "kind": "custom",
+      "description": "Five stat cells on Raised Ground; the active one becomes a Signal circle.",
+      "html": "<div class=\"ds-days\"><div class=\"ds-day\"><b>42</b>INT</div><div class=\"ds-day\"><b>18</b>VIT</div><div class=\"ds-day ds-on\"><b>25</b>FOR</div><div class=\"ds-day\"><b>21</b>ORD</div><div class=\"ds-day\"><b>30</b>SPR</div></div>",
+      "css": ".ds-days{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;background:#D6D3CE;border-radius:6px;padding:8px 4px;font-family:Geist,'Helvetica Neue',Arial,sans-serif;max-width:360px}.ds-day{display:grid;justify-items:center;gap:1px;font-size:12px;color:#54514D}.ds-day b{font-size:17px;color:#111110;font-weight:600}.ds-on{background:#FF3D14;color:#1A0600;border-radius:50%;width:54px;height:54px;align-content:center;justify-self:center}.ds-on b{color:#1A0600}"
+    },
+    {
+      "name": "Ruler Bars",
+      "kind": "custom",
+      "description": "Boss HP or chest luck as thin Ink bars; spent bars go grey; Signal hairline marks now.",
+      "html": "<div class=\"ds-bars\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=\"g\"></i><i class=\"g\"></i><i class=\"g\"></i><span class=\"ds-now\"></span></div>",
+      "css": ".ds-bars{display:flex;gap:2px;height:40px;background:#D6D3CE;border-radius:6px;padding:8px;position:relative;max-width:360px}.ds-bars i{flex:1;background:#111110;border-radius:1px}.ds-bars i.g{background:#B5B2AC}.ds-now{position:absolute;top:4px;bottom:4px;left:70%;width:2px;background:#FF3D14}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Printed Instrument",
+    "overview": "Questbound looks like a precise piece of warm-grey hardware with its readout printed in black. The game layer (companions, the weekly boss, chest loot) does not arrive as glow, gradients or fantasy ornament; it arrives as dot-matrix renders sitting on a printed dot grid, and as one signal-orange object that marks what needs the owner right now. Everything else is grey, black and quiet.\n\nDensity is a phone's: a 16px gutter, a 14px vertical stack, flat panels a step lighter than the ground, and hairline rules between list rows. Hierarchy comes from scale and from a two-tone voice: a black first line and a grey second line in headings, a black value and a grey denominator in numerals. Motion is small and earned: dots resolve into a picture, a stat ticks up, a toast rises and fades.\n\nThe rejected default is the glowing purple fantasy-gacha screen (the discarded `questbound.html` look). The world takes its cues from the user's pinned reference (`frames/pair.png`): grey ground, dot-grid art, split numerals, a single orange card, a dark ruler pill.",
+    "keyCharacteristics": [
+      "Warm grey ground with a printed dot grid that bleeds edge to edge behind the art.",
+      "Companions, boss and loot rendered as ink dots on that grid, never as illustrations or photos.",
+      "Black/grey two-tone headings and split numerals in Geist.",
+      "One signal-orange-red object per view for what needs attention.",
+      "Flat panels with small radii; no shadows inside the app.",
+      "A dark ruler pill carries XP above standard bottom tabs."
+    ],
+    "rules": [
+      { "name": "The One Signal Rule", "body": "Each view carries one dominant signal-orange object (the boss card on Quests, the Sat circle and win card on Boss). Smaller signal marks (badge, chip, Redo) only point at the same urgency. Orange never decorates.", "section": "colors" },
+      { "name": "The Fill-Not-Font Rule", "body": "Signal Orange is a fill with Signal Ink on it. Orange text on grey ground reads at 2.1:1 and is not part of the system.", "section": "colors" },
+      { "name": "The Two-Tone Rule", "body": "Grey never replaces black for something the owner must act on; it repeats, qualifies or denominates what the black part already says.", "section": "colors" },
+      { "name": "The Split Numeral Rule", "body": "Large numbers are value plus denominator or unit, the value in Ink and the rest in a quieter tone, never a separate label stacked above.", "section": "typography" },
+      { "name": "The Dot Font Stays Small Rule", "body": "DotGothic16 is for 12-13px codes only. Headings and numerals are always Geist.", "section": "typography" },
+      { "name": "The Tone-Not-Shadow Rule", "body": "A surface rises by getting lighter (Ground to Raised Ground) or darker (Ink, Pill). No box-shadows inside the screen.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** render every character, boss and item as dots on the printed grid, using the dot renderer and greyscale source art.",
+      "**Do** keep exactly one dominant Signal Orange object per view, as a filled shape with Signal Ink on it.",
+      "**Do** write headings as two lines, Ink then Faint, and numerals as Ink value plus quieter denominator.",
+      "**Do** separate list rows with 1px Hairline rules rather than cards.",
+      "**Do** keep panels flat at 6px and actions as Ink capsules.",
+      "**Do** honour `prefers-reduced-motion` by drawing dot art instantly and dropping ticks and toasts' motion."
+    ],
+    "donts": [
+      "**Don't** bring back the glowing purple fantasy-gacha look: no gradients, glows or ornamental frames.",
+      "**Don't** add shadows inside the app screen; depth is tonal.",
+      "**Don't** set text in Signal Orange on the grey ground; orange is a fill.",
+      "**Don't** use DotGothic16 above 13px or for headings and numerals.",
+      "**Don't** add a second accent colour; rarity and state use tone, the dot font and the one signal."
+    ]
+  }
+}
